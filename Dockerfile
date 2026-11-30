@@ -1,4 +1,4 @@
-FROM europe-north1-docker.pkg.dev/cgr-nav/pull-through/nav.no/node:24@sha256:338732ab8b3b572a3f21b6d7f55f8912eaabe7bf75d7d404545798e586132280 AS runtime
+FROM europe-north1-docker.pkg.dev/cgr-nav/pull-through/nav.no/node:24@sha256:5373f4e496a4a027c965261ba0d1d52fe8d4cffeb019118e4794da323c98a26b AS runtime
 WORKDIR /usr/src/app
 
 ENV PORT=3000 \
