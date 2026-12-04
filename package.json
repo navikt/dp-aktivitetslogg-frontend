@@ -37,7 +37,7 @@
     "@navikt/aksel": "^8.16.1",
     "@openapitools/openapi-generator-cli": "^2.40.1",
     "@playwright/test": "^1.63.0",
-    "eslint-config-prettier": "10.1.8",
+    "eslint-config-prettier": "10.1.9",
     "eslint-plugin-prettier": "^5.5.6",
     "husky": "^9.1.7",
     "lint-staged": "^17.2.0",
