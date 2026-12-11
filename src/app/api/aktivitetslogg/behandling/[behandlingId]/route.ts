@@ -4,11 +4,21 @@ import { logger } from "@/app/api/logger";
 
 export const revalidate = 0;
 
+const UUID_REGEX =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 export async function GET(
   request: Request,
   { params }: { params: Promise<{ behandlingId: string }> },
 ) {
   const { behandlingId } = await params;
+
+  if (!UUID_REGEX.test(behandlingId)) {
+    return NextResponse.json(
+      { error: "Ugyldig behandlingId" },
+      { status: 400 },
+    );
+  }
 
   if (process.env.IS_LOCALHOST === "true" && !process.env.API_BASE_URL) {
     return NextResponse.json([]);

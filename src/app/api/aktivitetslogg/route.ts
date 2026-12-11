@@ -32,9 +32,6 @@ export async function GET(request: Request) {
     },
   });
   logger.info(`response status: ${response.status}`);
-  logger.info(`response url: ${response.url}`);
-  const s = await response.json();
-  logger.info(`response json: ${JSON.stringify(s)}`);
 
-  return NextResponse.json(s);
+  return NextResponse.json(await response.json());
 }
